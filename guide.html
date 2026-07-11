@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使い方ガイド｜請求書仕分け・原価集計｜HEALTH ARCHI</title>
+<style>
+  :root{
+    --navy:#1B2B4B; --orange-logo:#F08300; --orange-btn:#C85400;
+    --bg:#F8FAFC; --white:#FFFFFF;
+    --slate-200:#E2E8F0; --slate-300:#CBD5E1; --slate-400:#94A3B8;
+    --slate-500:#64748B; --slate-700:#334155; --slate-800:#1E293B;
+    --red:#B91C1C; --amber:#B45309;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif; font-size:18px; line-height:1.8; color:var(--slate-800); background:var(--bg);}
+  header.app-header{background:var(--navy); color:#fff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;}
+  header.app-header .brand{font-weight:700; font-size:18px;}
+  header.app-header .brand .archi{color:var(--orange-logo);}
+  header.app-header .tool{color:#CBD5E1; font-size:14px; margin-left:8px;}
+  main{max-width:720px; margin:0 auto; padding:24px 16px 64px;}
+  a.back-btn{display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:#fff; font-size:16px; font-weight:700; padding:12px 20px; border-radius:8px; text-decoration:none; min-height:48px;}
+  h1{font-size:24px; color:var(--navy); margin:24px 0 8px;}
+  h2{font-size:20px; color:var(--navy); margin:32px 0 8px; padding-left:12px; border-left:4px solid var(--orange-logo);}
+  .card{background:var(--white); border-radius:12px; padding:20px; margin:16px 0; box-shadow:0 1px 2px rgba(0,0,0,.06);}
+  ol.steps{padding-left:24px; margin:8px 0;}
+  ol.steps li{margin-bottom:12px;}
+  .note{font-size:14px; color:var(--slate-500); background:#F1F5F9; border-radius:8px; padding:10px 14px; margin:8px 0;}
+  table{width:100%; border-collapse:collapse; font-size:16px;}
+  th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--slate-200); vertical-align:top;}
+  th{font-size:14px; color:var(--slate-500); white-space:nowrap;}
+  svg.icon{width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div><span class="brand">HEALTH <span class="archi">ARCHI</span></span><span class="tool">｜使い方ガイド</span></div>
+</header>
+<main>
+  <a class="back-btn" href="index.html">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    ツール本体へ戻る</a>
+
+  <h1>請求書仕分け・原価集計の使い方</h1>
+  <p>届いた請求書（PDF・紙の写真）をAIが読み取り、現場ごとに原価を積み上げるツールです。月末の「請求書を開いて・転記して・振り分ける」作業がなくなり、現場ごとの<strong>予算と実績の差</strong>がいつでも見えます。</p>
+
+  <h2>準備（最初の1回だけ・1分）</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>「現場と原価」で<strong>現場名</strong>（例：田中様邸 新築工事）を入力し「現場を追加」を押す</li>
+      <li>工事番号（例：2607-001）が自動で付きます</li>
+      <li>見積時の<strong>実行予算</strong>を入れておくと、予算と実績の差が自動で見えます（あとからでも設定できます）</li>
+    </ol>
+  </div>
+
+  <h2>毎回の流れ（請求書1枚 約30秒）</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>「請求書を追加（PDF・写真）」を押す
+        <div class="note">メールで届いたPDFはそのまま選択。<strong>紙やFAXの請求書はスマホでこのページを開き、撮影した写真を選ぶだけ</strong>です（明るい場所で真上から撮るときれいに読めます）。</div></li>
+      <li>AIが読み取り、「支払先・金額・日付・費目・現場」の<strong>案</strong>が表示されます</li>
+      <li>内容を確認して「この内容で現場の原価へ確定」を押す
+        <div class="note">黄色の欄はAIの自信が低い項目です。数字だけ確認してください。現場の判定理由も表示されるので、違っていたら選び直せます。<strong>最後に決めるのは必ず人</strong>という設計です。</div></li>
+      <li>現場カードに原価が積み上がり、予算との差額が更新されます。予算を超えると赤く表示されます</li>
+    </ol>
+  </div>
+
+  <h2>現場カードでできること</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>カードを押すと明細（支払先・金額・費目）が見られます</li>
+      <li>実行予算の変更・保存</li>
+      <li>「手入力で原価を追加」＝請求書がない支払い（現金払い等）もここから入れられます</li>
+      <li>間違えた明細は「削除」→「本当に削除する」の2回押しで消せます</li>
+    </ol>
+  </div>
+
+  <h2>データの保存について</h2>
+  <div class="card">
+    <p>入力したデータは<strong>この端末のブラウザ内にのみ</strong>保存されます（外部に自動送信されません）。AI読み取りの瞬間だけ、その請求書ファイルが読み取りのために送信されますが、<strong>サーバーには保存されません</strong>。</p>
+    <div class="note">ブラウザの履歴・サイトデータを削除するとデータも消えます。別の端末とは自動では共有されません。</div>
+  </div>
+
+  <h2>うまくいかない時は</h2>
+  <div class="card">
+    <table>
+      <tr><th>症状</th><th>確認すること</th></tr>
+      <tr><td>写真の読み取りが失敗する</td><td>明るい場所で、請求書全体が入るように真上から撮り直してください。影や手ブレが失敗の主な原因です</td></tr>
+      <tr><td>PDFが大きすぎると出る</td><td>4MBを超えるPDFは受け付けられません。ページを分けるか、画面を写真に撮って追加してください</td></tr>
+      <tr><td>現場の判定が違う</td><td>請求書に現場名が書かれていないと判定できません。「この請求書の現場」から選び直せば大丈夫です</td></tr>
+      <tr><td>ログインが必要と出る</td><td>AI読み取りはご契約者向けの機能です。画面の案内からログインしてください</td></tr>
+      <tr><td>読み取りサーバーに接続できない</td><td>電波状況を確認して、時間をおいて再度お試しください。手入力での登録はいつでも使えます</td></tr>
+    </table>
+  </div>
+
+  <p style="margin-top:32px;"><a class="back-btn" href="index.html">
+    <svg class="icon" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    ツール本体へ戻る</a></p>
+</main>
+</body>
+</html>

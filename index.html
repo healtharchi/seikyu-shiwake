@@ -427,7 +427,7 @@
         return requestParse(payload);
       }).then(function (result) {
         item.status = "parsed";
-        item.parse = result;
+        item.parse = normalizeParse(result);
         renderInbox();
       }).catch(function (err) {
         item.status = "error";
@@ -435,6 +435,20 @@
         renderInbox();
       });
     });
+  }
+
+  // AIの読み取り結果は型が揺れることがある（low_confidence_fieldsが配列以外で返り
+  // indexOfで落ちた実障害＝F003 2026-08-02）。配列前提の項目はここで必ず配列に揃える
+  function normalizeParse(r) {
+    if (!r || typeof r !== "object" || Array.isArray(r)) r = {};
+    if (!Array.isArray(r.low_confidence_fields)) {
+      r.low_confidence_fields = (typeof r.low_confidence_fields === "string" && r.low_confidence_fields) ? [r.low_confidence_fields] : [];
+    }
+    if (!Array.isArray(r.items)) {
+      r.items = (typeof r.items === "string" && r.items) ? [r.items] : [];
+    }
+    r.items = r.items.map(function (x) { return String(x); });
+    return r;
   }
 
   // 画像は縮小してJPEG化（通信量と読み取り安定のため）。PDFはそのまま（上限4MB）
